@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="shortcut icon" href="public/img1.png" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Calculator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <h1>Neon Calculator</h1>
+      <p>with sound, animation & advanced functions</p>
+    </header>
+
+    <div class="container">
+      <div class="calculator">
+        <form onsubmit="return false;">
+          <div class="display">
+            <input id="display" type="text" readonly />
+          </div>
+
+          <!-- Row: AC, DEL, %, / -->
+          <div class="row">
+            <input
+              type="button"
+              value="AC"
+              class="btn operator"
+              onclick="clearDisplay()"
+            />
+            <input
+              type="button"
+              value="DEL"
+              class="btn operator"
+              onclick="deleteLast()"
+            />
+            <input
+              type="button"
+              value="%"
+              class="btn operator"
+              onclick="percent()"
+            />
+            <input
+              type="button"
+              value="÷"
+              class="btn operator"
+              onclick="appendValue('/')"
+            />
+          </div>
+
+          <!-- Row: √, ^2, ., * -->
+          <div class="row">
+            <input
+              type="button"
+              value="√"
+              class="btn operator"
+              onclick="sqrtValue()"
+            />
+            <input
+              type="button"
+              value="x²"
+              class="btn operator"
+              onclick="squareValue()"
+            />
+            <input
+              type="button"
+              value="."
+              class="btn operator"
+              onclick="appendValue('.')"
+            />
+            <input
+              type="button"
+              value="×"
+              class="btn operator"
+              onclick="appendValue('*')"
+            />
+          </div>
+
+          <!-- Row: 7 8 9 - -->
+          <div class="row">
+            <input
+              type="button"
+              value="7"
+              class="btn"
+              onclick="appendValue('7')"
+            />
+            <input
+              type="button"
+              value="8"
+              class="btn"
+              onclick="appendValue('8')"
+            />
+            <input
+              type="button"
+              value="9"
+              class="btn"
+              onclick="appendValue('9')"
+            />
+            <input
+              type="button"
+              value="−"
+              class="btn operator"
+              onclick="appendValue('-')"
+            />
+          </div>
+
+          <!-- Row: 4 5 6 + -->
+          <div class="row">
+            <input
+              type="button"
+              value="4"
+              class="btn"
+              onclick="appendValue('4')"
+            />
+            <input
+              type="button"
+              value="5"
+              class="btn"
+              onclick="appendValue('5')"
+            />
+            <input
+              type="button"
+              value="6"
+              class="btn"
+              onclick="appendValue('6')"
+            />
+            <input
+              type="button"
+              value="+"
+              class="btn operator"
+              onclick="appendValue('+')"
+            />
+          </div>
+
+          <!-- Row: 1 2 3 = -->
+          <div class="row">
+            <input
+              type="button"
+              value="1"
+              class="btn"
+              onclick="appendValue('1')"
+            />
+            <input
+              type="button"
+              value="2"
+              class="btn"
+              onclick="appendValue('2')"
+            />
+            <input
+              type="button"
+              value="3"
+              class="btn"
+              onclick="appendValue('3')"
+            />
+            <input
+              type="button"
+              value="="
+              class="btn operator equal"
+              onclick="calculate()"
+            />
+          </div>
+
+          <!-- Row: 0, 00, sin, cos, tan -->
+          <div class="row extra-row">
+            <input
+              type="button"
+              value="0"
+              class="btn wide"
+              onclick="appendValue('0')"
+            />
+            <input
+              type="button"
+              value="00"
+              class="btn"
+              onclick="appendValue('00')"
+            />
+            <input
+              type="button"
+              value="sin"
+              class="btn func"
+              onclick="sinValue()"
+            />
+            <input
+              type="button"
+              value="cos"
+              class="btn func"
+              onclick="cosValue()"
+            />
+            <input
+              type="button"
+              value="tan"
+              class="btn func"
+              onclick="tanValue()"
+            />
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Click sound (put a small click.mp3 in the same folder or update the src in JS) -->
+    <audio id="click-sound" src="click.mp3" preload="auto"></audio>
+
+    <script src="main.js"></script>
+  </body>
+</html>
